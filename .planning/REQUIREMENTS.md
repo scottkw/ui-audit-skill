@@ -37,9 +37,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Go CLI — Distribution
 
-- [ ] **DIST-01**: Cross-platform binaries via GoReleaser (macOS arm64/amd64, Windows amd64, Linux amd64)
-- [ ] **DIST-02**: GitHub Releases with checksums and release notes
-- [ ] **DIST-03**: Homebrew tap for macOS installation (`brew install ui-audit`)
+- [x] **DIST-01**: Cross-platform binaries via GoReleaser (macOS arm64/amd64, Windows amd64, Linux amd64)
+- [x] **DIST-02**: GitHub Releases with checksums and release notes
+- [x] **DIST-03**: Homebrew tap for macOS installation (`brew install ui-audit`)
 
 ### npm Package
 
@@ -104,9 +104,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAT-02 | Phase 5 | Complete |
 | PLAT-03 | Phase 5 | Complete |
 | PLAT-04 | Phase 5 | Complete |
-| DIST-01 | Phase 6 | Pending |
-| DIST-02 | Phase 6 | Pending |
-| DIST-03 | Phase 6 | Pending |
+| DIST-01 | Phase 6 | Complete |
+| DIST-02 | Phase 6 | Complete |
+| DIST-03 | Phase 6 | Complete |
 | NPM-01 | Phase 6 | Pending |
 | NPM-02 | Phase 6 | Pending |
 | NPM-03 | Phase 6 | Pending |
