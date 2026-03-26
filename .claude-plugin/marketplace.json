@@ -1,0 +1,23 @@
+{
+  "name": "ui-audit-skill",
+  "owner": {
+    "name": "Ken"
+  },
+  "metadata": {
+    "description": "UI/UX audit tools for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "ui-audit",
+      "description": "Three-phase UI/UX audit tool — diagnose, redesign, verify.",
+      "source": {
+        "source": "github",
+        "repo": "kencrema/ui-audit-skill",
+        "ref": "main",
+        "sha": "7390f2137d2d5e21b404fca573725f071ccd9d62"
+      },
+      "license": "MIT",
+      "keywords": ["ui", "ux", "audit", "accessibility", "frontend", "design"]
+    }
+  ]
+}

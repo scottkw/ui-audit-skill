@@ -1,0 +1,13 @@
+{
+  "name": "ui-audit",
+  "version": "1.0.0",
+  "description": "Three-phase UI/UX audit workflow — diagnose accessibility and UX issues, redesign with bold aesthetics, verify no regressions. Works for React, Vue, Electron, Tauri, Flutter, SwiftUI, and plain HTML/CSS.",
+  "author": {
+    "name": "Ken",
+    "url": "https://github.com/kencrema"
+  },
+  "homepage": "https://github.com/kencrema/ui-audit-skill",
+  "repository": "https://github.com/kencrema/ui-audit-skill",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "audit", "accessibility", "frontend", "design", "react", "vue", "electron"]
+}
