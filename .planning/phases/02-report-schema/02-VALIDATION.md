@@ -1,9 +1,9 @@
 ---
 phase: 2
 slug: report-schema
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: approved
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -18,10 +18,10 @@ created: 2026-03-26
 | Property | Value |
 |----------|-------|
 | **Framework** | go test (stdlib) |
-| **Config file** | none — Wave 0 installs (go mod init) |
+| **Config file** | none (go.mod provides module context) |
 | **Quick run command** | `go test ./internal/report/...` |
 | **Full suite command** | `go test ./...` |
-| **Estimated runtime** | ~2 seconds |
+| **Estimated runtime** | ~0.4 seconds |
 
 ---
 
@@ -30,7 +30,7 @@ created: 2026-03-26
 - **After every task commit:** Run `go test ./internal/report/...`
 - **After every plan wave:** Run `go test ./...`
 - **Before `/gsd:verify-work`:** Full suite must be green
-- **Max feedback latency:** 2 seconds
+- **Max feedback latency:** 1 second
 
 ---
 
@@ -38,9 +38,9 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 02-01-01 | 01 | 1 | RPT-01 | unit | `go test ./internal/report/... -run TestSchemaConstants` | ❌ W0 | ⬜ pending |
-| 02-01-02 | 01 | 1 | RPT-01 | fixture | `go test ./internal/report/... -run TestFixtures` | ❌ W0 | ⬜ pending |
-| 02-01-03 | 01 | 1 | RPT-01 | integration | `diff <(skill output headings) <(fixture headings)` | ❌ W0 | ⬜ pending |
+| 02-01-01 | 01 | 1 | RPT-01 | unit | `go test ./internal/report/... -run TestDiagnosisFixture` | ✅ | ✅ green |
+| 02-01-02 | 01 | 1 | RPT-01 | unit | `go test ./internal/report/... -run TestFixtureCount` | ✅ | ✅ green |
+| 02-01-03 | 01 | 1 | RPT-01 | integration | `go test ./internal/report/... -run TestSectionOrder` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -48,11 +48,11 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `go.mod` — initialize Go module (`go mod init`)
-- [ ] `internal/report/schema_test.go` — test stubs for schema constants
-- [ ] `testdata/` — directory for golden fixture files
+- [x] `go.mod` — initialize Go module (`go mod init`)
+- [x] `internal/report/schema_test.go` — parity tests for schema constants
+- [x] `testdata/` — directory with 4 golden fixture files
 
-*If none: "Existing infrastructure covers all phase requirements."*
+*All Wave 0 requirements completed during phase execution.*
 
 ---
 
@@ -66,11 +66,33 @@ created: 2026-03-26
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 2s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 2s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-03-26
+
+---
+
+## Validation Audit 2026-03-26
+
+| Metric | Count |
+|--------|-------|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |
+
+**Test Results:** 10/10 tests pass (`go test ./internal/report/... -v`):
+- TestDiagnosisFixtureContainsAllHeadings
+- TestDiagnosisFixtureContainsAllPriorities
+- TestDiagnosisColumnHeaders
+- TestRedesignFixtureContainsAllHeadings
+- TestRedesignColumnHeaders
+- TestVerificationFixtureContainsAllHeadings
+- TestVerificationColumnHeaders
+- TestSummaryFixtureContainsAllHeadings
+- TestSectionOrder (4 subtests)
+- TestFixtureCount
