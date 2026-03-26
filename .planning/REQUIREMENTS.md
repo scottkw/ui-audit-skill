@@ -23,7 +23,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Report Schema
 
-- [ ] **RPT-01**: Report format spec defines exact headings, table columns, field names, and section order for all four report files
+- [x] **RPT-01**: Report format spec defines exact headings, table columns, field names, and section order for all four report files
 - [ ] **RPT-02**: Go CLI produces `.ui-audit/` reports identical in structure to SKILL.md output
 - [ ] **RPT-03**: Integration tests validate report schema parity between skill template and CLI output
 
@@ -92,7 +92,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLUG-02 | Phase 1 | Complete |
 | PLUG-03 | Phase 1 | Complete |
 | PLUG-04 | Phase 1 | Complete |
-| RPT-01 | Phase 2 | Pending |
+| RPT-01 | Phase 2 | Complete |
 | CLI-01 | Phase 3 | Pending |
 | CLI-02 | Phase 3 | Pending |
 | CLI-03 | Phase 3 | Pending |
