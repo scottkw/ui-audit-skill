@@ -26,6 +26,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 - [ ] npm package with install/update/uninstall commands and standalone `ui-audit` CLI
 - [ ] Go CLI binary that calls Claude API directly for standalone usage outside AI coding tools
 - [ ] First-run interactive setup in Go CLI (API key prompt, saved to `~/.ui-audit/config`)
+- ✓ Report schema formalized as Go constants + golden fixtures with parity tests — Validated in Phase 02: report-schema
 - [ ] Identical `.ui-audit/` report output from both skill and CLI invocations
 - [ ] Cross-platform binary distribution (macOS, Windows, Linux) for Go CLI
 
@@ -60,7 +61,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 | Go for CLI | Single binary, no runtime deps, cross-platform | — Pending |
 | Own GitHub marketplace | Full control over publishing, no PR approval wait | Validated — Phase 01 created marketplace.json with GitHub source pinning |
 | Prompt-on-first-run auth | Better UX than requiring env var setup, with env var override for CI | — Pending |
-| Identical report format across platforms | One report schema, tooling works everywhere | — Pending |
+| Identical report format across platforms | One report schema, tooling works everywhere | Validated — Phase 02 locked schema as Go constants + golden fixtures |
 | Multi-platform rule files | Maximize reach — Cursor/Windsurf/Codex/Continue have large user bases | — Pending |
 
 ## Evolution
@@ -81,4 +82,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 01 completion*
+*Last updated: 2026-03-26 after Phase 02 completion*
