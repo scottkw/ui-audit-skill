@@ -1,9 +1,9 @@
 ---
 phase: 4
 slug: go-cli-api-integration
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -38,14 +38,14 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 04-01-01 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStream` | ❌ W0 | ⬜ pending |
-| 04-01-02 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStreamMidStreamError` | ❌ W0 | ⬜ pending |
-| 04-01-03 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStreamBadAPIKey` | ❌ W0 | ⬜ pending |
-| 04-02-01 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestDiagnoseWritesReport` | ❌ W0 | ⬜ pending |
-| 04-02-02 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestRedesignWritesReport` | ❌ W0 | ⬜ pending |
-| 04-02-03 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestVerifyWritesReport` | ❌ W0 | ⬜ pending |
-| 04-02-04 | 02 | 2 | RPT-03 | integration | `go test ./internal/cmd/... -run TestReportSchemaParity` | ❌ W0 | ⬜ pending |
-| 04-02-05 | 02 | 2 | CLI-05 | integration | `go test ./internal/cmd/... -run TestRunChaining` | ❌ W0 | ⬜ pending |
+| 04-01-01 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStream` | ✅ | ✅ green |
+| 04-01-02 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStreamMidStreamError` | ✅ | ✅ green |
+| 04-01-03 | 01 | 1 | CLI-05 | integration | `go test ./internal/claude/... -run TestStreamBadAPIKey` | ✅ | ✅ green |
+| 04-02-01 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestDiagnoseWritesReport` | ✅ | ✅ green |
+| 04-02-02 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestRedesignWritesReport` | ✅ | ✅ green |
+| 04-02-03 | 02 | 2 | RPT-02 | integration | `go test ./internal/cmd/... -run TestVerifyWritesReport` | ✅ | ✅ green |
+| 04-02-04 | 02 | 2 | RPT-03 | integration | `go test ./internal/cmd/... -run TestReportSchemaParity` | ✅ | ✅ green |
+| 04-02-05 | 02 | 2 | CLI-05 | integration | `go test ./internal/cmd/... -run TestRunChaining` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -53,11 +53,8 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `internal/claude/stream_test.go` — uses `httptest.Server` to serve canned SSE; covers happy path + mid-stream error + bad API key
-- [ ] `internal/cmd/diagnose_test.go` — integration test with fake HTTP server; asserts report file headings
-- [ ] `internal/cmd/redesign_test.go` — same pattern for redesign
-- [ ] `internal/cmd/verify_test.go` — same pattern for verify
-- [ ] `internal/cmd/run_test.go` — tests sequential chaining
+- [x] `internal/claude/stream_test.go` — uses `httptest.Server` to serve canned SSE; covers happy path + mid-stream error + bad API key
+- [x] `internal/cmd/audit_test.go` — integration tests with fake HTTP server; asserts report file headings for diagnose, redesign, verify, schema parity, run chaining, and stream error
 
 *(Existing `internal/report/schema_test.go` and `internal/detect/detect_test.go` pass and do not need changes.)*
 
@@ -73,11 +70,21 @@ created: 2026-03-26
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 5s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 5s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-03-26
+
+## Validation Audit 2026-03-26
+
+| Metric | Count |
+|--------|-------|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |
+
+All 8 tasks have existing passing integration tests. No gaps detected — all requirements (CLI-05, RPT-02, RPT-03) have automated verification coverage.
