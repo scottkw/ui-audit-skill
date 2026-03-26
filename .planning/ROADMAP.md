@@ -84,7 +84,10 @@ Plans:
   2. Windsurf picks up `.windsurf/rules/ui-audit.md` and presents the three-phase workflow to Cascade
   3. `AGENTS.md` at project root is under 32 KiB and triggers the audit workflow in Codex
   4. Continue.dev loads `.continue/rules/ui-audit.md` and activates for frontend file globs
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — Cursor MDC rule file and Continue.dev rule file (PLAT-01, PLAT-04)
+- [ ] 05-02-PLAN.md — Windsurf rule file (size-constrained) and Codex AGENTS.md (PLAT-02, PLAT-03)
 
 ### Phase 6: Distribution
 **Goal**: Users can install the Go CLI via Homebrew or npx and receive cross-platform binaries
@@ -109,5 +112,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Report Schema | 1/1 | Complete   | 2026-03-26 |
 | 3. Go CLI Foundation | 2/2 | Complete   | 2026-03-26 |
 | 4. Go CLI API Integration | 2/2 | Complete   | 2026-03-26 |
-| 5. Platform Rule Files | 0/? | Not started | - |
+| 5. Platform Rule Files | 0/2 | Planned | - |
 | 6. Distribution | 0/? | Not started | - |
