@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 05-platform-rule-files-05-02-PLAN.md
-last_updated: "2026-03-26T19:25:04.604Z"
+status: executing
+stopped_at: Completed 06-distribution-06-01-PLAN.md
+last_updated: "2026-03-26T20:27:26.815Z"
 last_activity: 2026-03-26
 progress:
   total_phases: 6
   completed_phases: 5
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 11
+  completed_plans: 9
   percent: 0
 ---
 
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** The three-phase audit cycle must work reliably end-to-end and produce useful, structured reports regardless of platform or invocation method.
-**Current focus:** Phase 05 — platform-rule-files
+**Current focus:** Phase 06 — distribution
 
 ## Current Position
 
-Phase: 6
-Plan: Not started
-Status: Phase complete — ready for verification
+Phase: 06 (distribution) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
 Last activity: 2026-03-26
 
 Progress: [░░░░░░░░░░] 0%
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 04-go-cli-api-integration P02 | 165s | 2 tasks | 5 files |
 | Phase 05 P01 | 143s | 2 tasks | 2 files |
 | Phase 05 P02 | 147s | 2 tasks | 2 files |
+| Phase 06-distribution P01 | 71s | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,7 @@ Recent decisions affecting current work:
 - [Phase 05]: Both platform rule files share identical workflow body — only frontmatter differs
 - [Phase 05]: Windsurf file condensed to 4,934 chars via aggressive summarization (no scripts, no diagram, column-names-only templates)
 - [Phase 05]: AGENTS.md dual-context preamble addresses both frontend project users and ui-audit-skill repo contributors
+- [Phase 06-distribution]: Version vars in main package for simple ldflags target; SetVersion() bridge to Cobra; homebrew_casks over deprecated brews; linux/arm64 ignore with DIST-01 comment
 
 ### Pending Todos
 
@@ -96,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T19:21:51.789Z
-Stopped at: Completed 05-platform-rule-files-05-02-PLAN.md
+Last session: 2026-03-26T20:27:26.812Z
+Stopped at: Completed 06-distribution-06-01-PLAN.md
 Resume file: None

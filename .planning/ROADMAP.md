@@ -99,9 +99,9 @@ Plans:
   3. `npx ui-audit update` detects and applies a newer version
   4. `npx ui-audit uninstall` cleanly removes all installed skill and rule files
   5. GitHub Release contains signed checksums and binaries for macOS arm64/amd64, Linux amd64, and Windows amd64
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 Plans:
-- [ ] 06-01-PLAN.md — GoReleaser config, GitHub Actions release workflow, and version variable wiring (DIST-01, DIST-02, DIST-03)
+- [x] 06-01-PLAN.md — GoReleaser config, GitHub Actions release workflow, and version variable wiring (DIST-01, DIST-02, DIST-03)
 - [ ] 06-02-PLAN.md — npm package structure with JS shim, install/update/uninstall logic, platform sub-packages (NPM-01, NPM-02, NPM-03, NPM-04)
 - [ ] 06-03-PLAN.md — Smoke test GoReleaser snapshot build, verify npm install/uninstall flow, human sign-off
 
@@ -117,4 +117,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Go CLI Foundation | 2/2 | Complete   | 2026-03-26 |
 | 4. Go CLI API Integration | 2/2 | Complete   | 2026-03-26 |
 | 5. Platform Rule Files | 2/2 | Complete   | 2026-03-26 |
-| 6. Distribution | 0/3 | Planning complete | - |
+| 6. Distribution | 1/3 | In Progress|  |

@@ -27,3 +27,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+  npm-publish:
+    runs-on: ubuntu-latest
+    needs: goreleaser
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      # Populate npm/assets/ from repo source tree before publishing.
+      # install.js reads from assets/ relative to package root at user runtime.
+      # These files are NOT committed to npm/assets/ — they are copied at publish time.
+      - name: Populate npm assets
+        run: |
+          mkdir -p npm/assets/skills/ui-audit
+          mkdir -p npm/assets/.cursor/rules
+          mkdir -p npm/assets/.windsurf/rules
+          mkdir -p npm/assets/.continue/rules
+          cp skills/ui-audit/SKILL.md npm/assets/skills/ui-audit/SKILL.md
+          cp .cursor/rules/ui-audit.mdc npm/assets/.cursor/rules/ui-audit.mdc
+          cp .windsurf/rules/ui-audit.md npm/assets/.windsurf/rules/ui-audit.md
+          cp .continue/rules/ui-audit.md npm/assets/.continue/rules/ui-audit.md
+          cp AGENTS.md npm/assets/AGENTS.md
+
+      - name: Publish to npm
+        run: npm publish --access public
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
