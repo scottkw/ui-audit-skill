@@ -27,7 +27,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 - ✓ Go CLI binary that calls Claude API directly for standalone usage outside AI coding tools — Validated in Phase 03: go-cli-foundation (Cobra command tree, buildable binary)
 - ✓ First-run interactive setup in Go CLI (API key prompt, saved to `~/.ui-audit/config`) — Validated in Phase 03: go-cli-foundation (config package with ResolveAPIKey, Save, MaskKey)
 - ✓ Report schema formalized as Go constants + golden fixtures with parity tests — Validated in Phase 02: report-schema
-- [ ] Identical `.ui-audit/` report output from both skill and CLI invocations
+- ✓ Identical `.ui-audit/` report output from both skill and CLI invocations — Validated in Phase 04: go-cli-api-integration (schema-anchored prompts, parity tests)
 - [ ] Cross-platform binary distribution (macOS, Windows, Linux) for Go CLI
 
 ### Out of Scope
@@ -58,7 +58,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Go for CLI | Single binary, no runtime deps, cross-platform | Validated — Phase 03 built Cobra CLI with config + detect packages |
+| Go for CLI | Single binary, no runtime deps, cross-platform | Validated — Phase 04 wired streaming API calls + report generation |
 | Own GitHub marketplace | Full control over publishing, no PR approval wait | Validated — Phase 01 created marketplace.json with GitHub source pinning |
 | Prompt-on-first-run auth | Better UX than requiring env var setup, with env var override for CI | Validated — Phase 03 implemented ResolveAPIKey (env > file > TTY prompt) |
 | Identical report format across platforms | One report schema, tooling works everywhere | Validated — Phase 02 locked schema as Go constants + golden fixtures |
@@ -82,4 +82,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 03 completion*
+*Last updated: 2026-03-26 after Phase 04 completion*
