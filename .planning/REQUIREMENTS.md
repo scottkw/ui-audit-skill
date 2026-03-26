@@ -30,9 +30,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Go CLI — Core
 
 - [ ] **CLI-01**: Go CLI binary with Cobra command tree (run, diagnose, redesign, verify, config subcommands)
-- [ ] **CLI-02**: First-run interactive prompt saves API key to `~/.ui-audit/config`
-- [ ] **CLI-03**: `ANTHROPIC_API_KEY` env var overrides config file when set
-- [ ] **CLI-04**: Framework auto-detection (React, Vue, Wails, Tauri, Electron, Flutter, SwiftUI, plain HTML)
+- [x] **CLI-02**: First-run interactive prompt saves API key to `~/.ui-audit/config`
+- [x] **CLI-03**: `ANTHROPIC_API_KEY` env var overrides config file when set
+- [x] **CLI-04**: Framework auto-detection (React, Vue, Wails, Tauri, Electron, Flutter, SwiftUI, plain HTML)
 - [ ] **CLI-05**: Streaming API calls to Claude via `anthropic-sdk-go` with correct mid-stream error handling
 
 ### Go CLI — Distribution
@@ -94,9 +94,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLUG-04 | Phase 1 | Complete |
 | RPT-01 | Phase 2 | Complete |
 | CLI-01 | Phase 3 | Pending |
-| CLI-02 | Phase 3 | Pending |
-| CLI-03 | Phase 3 | Pending |
-| CLI-04 | Phase 3 | Pending |
+| CLI-02 | Phase 3 | Complete |
+| CLI-03 | Phase 3 | Complete |
+| CLI-04 | Phase 3 | Complete |
 | CLI-05 | Phase 4 | Pending |
 | RPT-02 | Phase 4 | Pending |
 | RPT-03 | Phase 4 | Pending |
