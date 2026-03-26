@@ -10,7 +10,7 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
-	"github.com/kenstott/ui-audit-skill/internal/claude"
+	"github.com/scottkw/ui-audit-skill/internal/claude"
 )
 
 // sseBody constructs a valid SSE stream body from the provided raw lines.

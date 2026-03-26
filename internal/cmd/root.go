@@ -2,7 +2,7 @@
 package cmd
 
 import (
-	"github.com/kenstott/ui-audit-skill/internal/config"
+	"github.com/scottkw/ui-audit-skill/internal/config"
 	"github.com/spf13/cobra"
 )
 

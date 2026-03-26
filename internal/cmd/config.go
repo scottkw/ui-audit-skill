@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/kenstott/ui-audit-skill/internal/config"
-	"github.com/kenstott/ui-audit-skill/internal/detect"
+	"github.com/scottkw/ui-audit-skill/internal/config"
+	"github.com/scottkw/ui-audit-skill/internal/detect"
 	"github.com/spf13/cobra"
 )
 

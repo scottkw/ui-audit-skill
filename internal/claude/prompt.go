@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kenstott/ui-audit-skill/internal/report"
+	"github.com/scottkw/ui-audit-skill/internal/report"
 )
 
 // SystemPrompt is the system-level persona instruction sent with every API call.

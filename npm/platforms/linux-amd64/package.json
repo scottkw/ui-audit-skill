@@ -1,5 +1,5 @@
 {
-  "name": "@kenstott/ui-audit-linux-amd64",
+  "name": "@scottkw/ui-audit-linux-amd64",
   "version": "1.0.0",
   "description": "ui-audit binary for Linux x64",
   "os": ["linux"],

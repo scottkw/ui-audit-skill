@@ -44,7 +44,7 @@ changelog:
 
 release:
   github:
-    owner: kenstott
+    owner: scottkw
     name: ui-audit-skill
 
 homebrew_casks:
@@ -52,10 +52,10 @@ homebrew_casks:
     binaries:
       - ui-audit
     description: "Three-phase UI/UX audit tool for frontend codebases"
-    homepage: "https://github.com/kenstott/ui-audit-skill"
+    homepage: "https://github.com/scottkw/ui-audit-skill"
     directory: Casks
     repository:
-      owner: kenstott
+      owner: scottkw
       name: homebrew-tap
       branch: main
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenstott/ui-audit-skill/internal/report"
+	"github.com/scottkw/ui-audit-skill/internal/report"
 )
 
 // fixtureContent reads a fixture file from testdata/ relative to the package directory.

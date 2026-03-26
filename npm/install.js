@@ -100,7 +100,7 @@ function doUpdate() {
           ok("Already up to date (v" + currentVersion + ")");
         } else {
           info("Updating from v" + currentVersion + " to v" + latest + "...");
-          info("Run: npm install @kenstott/ui-audit@latest && npx @kenstott/ui-audit install");
+          info("Run: npm install @scottkw/ui-audit@latest && npx @scottkw/ui-audit install");
         }
       } catch (e) {
         fail("Failed to parse npm registry response: " + e.message);

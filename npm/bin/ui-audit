@@ -5,10 +5,10 @@ const path = require("path");
 const os = require("os");
 
 const PLATFORMS = {
-  "darwin-arm64": "@kenstott/ui-audit-darwin-arm64",
-  "darwin-x64":   "@kenstott/ui-audit-darwin-amd64",
-  "linux-x64":    "@kenstott/ui-audit-linux-amd64",
-  "win32-x64":    "@kenstott/ui-audit-windows-amd64",
+  "darwin-arm64": "@scottkw/ui-audit-darwin-arm64",
+  "darwin-x64":   "@scottkw/ui-audit-darwin-amd64",
+  "linux-x64":    "@scottkw/ui-audit-linux-amd64",
+  "win32-x64":    "@scottkw/ui-audit-windows-amd64",
 };
 
 function getBinaryPath() {

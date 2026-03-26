@@ -7,9 +7,9 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
-	"github.com/kenstott/ui-audit-skill/internal/claude"
-	"github.com/kenstott/ui-audit-skill/internal/config"
-	"github.com/kenstott/ui-audit-skill/internal/detect"
+	"github.com/scottkw/ui-audit-skill/internal/claude"
+	"github.com/scottkw/ui-audit-skill/internal/config"
+	"github.com/scottkw/ui-audit-skill/internal/detect"
 	"github.com/spf13/cobra"
 )
 

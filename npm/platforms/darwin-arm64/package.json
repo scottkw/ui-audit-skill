@@ -1,5 +1,5 @@
 {
-  "name": "@kenstott/ui-audit-darwin-arm64",
+  "name": "@scottkw/ui-audit-darwin-arm64",
   "version": "1.0.0",
   "description": "ui-audit binary for macOS ARM64",
   "os": ["darwin"],

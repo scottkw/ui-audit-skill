@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/kenstott/ui-audit-skill/internal/cmd"
+	"github.com/scottkw/ui-audit-skill/internal/cmd"
 )
 
 // Injected by GoReleaser ldflags at build time.

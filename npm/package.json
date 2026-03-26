@@ -1,5 +1,5 @@
 {
-  "name": "@kenstott/ui-audit",
+  "name": "@scottkw/ui-audit",
   "version": "1.0.0",
   "description": "Three-phase UI/UX audit tool — diagnose, redesign, verify any frontend codebase",
   "bin": {
@@ -11,19 +11,19 @@
     "assets/"
   ],
   "optionalDependencies": {
-    "@kenstott/ui-audit-darwin-arm64": "1.0.0",
-    "@kenstott/ui-audit-darwin-amd64": "1.0.0",
-    "@kenstott/ui-audit-linux-amd64": "1.0.0",
-    "@kenstott/ui-audit-windows-amd64": "1.0.0"
+    "@scottkw/ui-audit-darwin-arm64": "1.0.0",
+    "@scottkw/ui-audit-darwin-amd64": "1.0.0",
+    "@scottkw/ui-audit-linux-amd64": "1.0.0",
+    "@scottkw/ui-audit-windows-amd64": "1.0.0"
   },
   "engines": {
     "node": ">=14"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kenstott/ui-audit-skill"
+    "url": "https://github.com/scottkw/ui-audit-skill"
   },
   "keywords": ["ui", "ux", "audit", "claude", "ai"],
-  "author": "kenstott",
+  "author": "scottkw",
   "license": "MIT"
 }

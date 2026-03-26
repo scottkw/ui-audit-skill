@@ -1,5 +1,5 @@
 {
-  "name": "@kenstott/ui-audit-windows-amd64",
+  "name": "@scottkw/ui-audit-windows-amd64",
   "version": "1.0.0",
   "description": "ui-audit binary for Windows x64",
   "os": ["win32"],

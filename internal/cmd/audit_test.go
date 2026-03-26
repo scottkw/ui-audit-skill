@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenstott/ui-audit-skill/internal/report"
+	"github.com/scottkw/ui-audit-skill/internal/report"
 	"github.com/spf13/cobra"
 )
 
