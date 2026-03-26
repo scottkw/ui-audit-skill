@@ -42,7 +42,9 @@ Plans:
   1. `internal/report/schema.go` exists with all heading constants, table column names, and section order as Go constants
   2. Fixture report files exist in `testdata/` capturing the expected output shape for all four report types
   3. Running the skill manually produces a `.ui-audit/` directory whose headings match the fixture files
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 02-01-PLAN.md — Extract report schema as Go constants + golden fixtures with parity tests
 
 ### Phase 3: Go CLI Foundation
 **Goal**: Users can run `ui-audit config` and have framework detection and report file writing work without network calls
@@ -99,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Plugin Packaging | 1/1 | Complete   | 2026-03-26 |
-| 2. Report Schema | 0/? | Not started | - |
+| 2. Report Schema | 0/1 | In progress | - |
 | 3. Go CLI Foundation | 0/? | Not started | - |
 | 4. Go CLI API Integration | 0/? | Not started | - |
 | 5. Platform Rule Files | 0/? | Not started | - |
