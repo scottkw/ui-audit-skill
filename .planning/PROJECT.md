@@ -21,7 +21,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 
 ### Active
 
-- [ ] Claude Code marketplace plugin packaging (`.claude-plugin/plugin.json`, marketplace submission to claude-plugins-official)
+- ✓ Claude Code marketplace plugin packaging (`.claude-plugin/plugin.json`, `marketplace.json`) — Validated in Phase 01: plugin-packaging
 - [ ] Platform rule files for Cursor (`.cursor/rules/`), Windsurf (`.windsurf/rules/`), Codex (`AGENTS.md`), Continue.dev (`.continue/`)
 - [ ] npm package with install/update/uninstall commands and standalone `ui-audit` CLI
 - [ ] Go CLI binary that calls Claude API directly for standalone usage outside AI coding tools
@@ -58,7 +58,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Go for CLI | Single binary, no runtime deps, cross-platform | — Pending |
-| Own GitHub marketplace | Full control over publishing, no PR approval wait | — Pending |
+| Own GitHub marketplace | Full control over publishing, no PR approval wait | Validated — Phase 01 created marketplace.json with GitHub source pinning |
 | Prompt-on-first-run auth | Better UX than requiring env var setup, with env var override for CI | — Pending |
 | Identical report format across platforms | One report schema, tooling works everywhere | — Pending |
 | Multi-platform rule files | Maximize reach — Cursor/Windsurf/Codex/Continue have large user bases | — Pending |
@@ -81,4 +81,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after initialization*
+*Last updated: 2026-03-26 after Phase 01 completion*
