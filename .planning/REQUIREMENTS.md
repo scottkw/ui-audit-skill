@@ -10,9 +10,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Plugin Packaging
 
 - [x] **PLUG-01**: Plugin has valid `plugin.json` manifest with name, version, description, author, keywords
-- [x] **PLUG-02**: Plugin has `marketplace.json` at `.claude-plugin/marketplace.json` for distribution
+- [ ] **PLUG-02**: Plugin has `marketplace.json` at `.claude-plugin/marketplace.json` for distribution
 - [x] **PLUG-03**: Plugin uses semantic versioning in `plugin.json` (version bump triggers update for existing users)
-- [x] **PLUG-04**: Marketplace entry uses source pinning with ref + sha for reproducible installs
+- [ ] **PLUG-04**: Marketplace entry uses source pinning with ref + sha for reproducible installs
 
 ### Platform Rule Files
 
@@ -46,7 +46,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **NPM-01**: npm package with `npx ui-audit install` explicit subcommand (not postinstall)
 - [x] **NPM-02**: `npx ui-audit update` checks for and applies updates
 - [x] **NPM-03**: `npx ui-audit uninstall` removes installed skill/rule files
-- [x] **NPM-04**: npm `bin` entry wraps Go binary for standalone CLI usage via npx
+- [ ] **NPM-04**: npm `bin` entry wraps Go binary for standalone CLI usage via npx
 
 ## v2 Requirements
 
@@ -89,9 +89,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | PLUG-01 | Phase 1 | Complete |
-| PLUG-02 | Phase 1 | Complete |
+| PLUG-02 | Phase 7 | Pending |
 | PLUG-03 | Phase 1 | Complete |
-| PLUG-04 | Phase 1 | Complete |
+| PLUG-04 | Phase 7 | Pending |
 | RPT-01 | Phase 2 | Complete |
 | CLI-01 | Phase 3 | Complete |
 | CLI-02 | Phase 3 | Complete |
@@ -110,7 +110,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NPM-01 | Phase 6 | Complete |
 | NPM-02 | Phase 6 | Complete |
 | NPM-03 | Phase 6 | Complete |
-| NPM-04 | Phase 6 | Complete |
+| NPM-04 | Phase 8 | Pending |
 
 ---
 *Defined: 2026-03-26 from research + user scoping*

@@ -17,7 +17,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Go CLI Foundation** - Build config, framework detection, and report writing without API calls (completed 2026-03-26)
 - [x] **Phase 4: Go CLI API Integration** - Wire streaming Anthropic API calls and three-phase audit orchestration (completed 2026-03-26)
 - [x] **Phase 5: Platform Rule Files** - Translate stable workflow into Cursor, Windsurf, Codex, and Continue.dev formats (completed 2026-03-26)
-- [ ] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper
+- [x] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper (completed 2026-03-26)
+- [ ] **Phase 7: Identity Consolidation** - Unify GitHub owner references across plugin manifests, go.mod, npm packages, and GoReleaser config (gap closure)
+- [ ] **Phase 8: npm Platform Binary Publishing** - Wire GoReleaser binaries into npm platform sub-packages and publish via CI (gap closure)
 
 ## Phase Details
 
@@ -105,10 +107,34 @@ Plans:
 - [x] 06-02-PLAN.md — npm package structure with JS shim, install/update/uninstall logic, platform sub-packages (NPM-01, NPM-02, NPM-03, NPM-04)
 - [x] 06-03-PLAN.md — Smoke test GoReleaser snapshot build, verify npm install/uninstall flow, human sign-off
 
+### Phase 7: Identity Consolidation
+**Goal**: All files in the repository reference a single canonical GitHub owner, so plugin marketplace installs, Go imports, npm packages, and GoReleaser releases all resolve to the same source
+**Depends on**: Phase 1, Phase 6
+**Requirements**: PLUG-02, PLUG-04
+**Gap Closure**: Closes identity mismatch gaps from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. A single GitHub owner appears in plugin.json, marketplace.json, go.mod, .goreleaser.yaml, npm package.json files, and release.yml
+  2. marketplace.json SHA pin resolves to a real commit in the canonical repo
+  3. `claude plugin validate .` still passes after changes
+Plans:
+- [ ] (to be planned)
+
+### Phase 8: npm Platform Binary Publishing
+**Goal**: `npx @{owner}/ui-audit run` successfully forwards to the Go CLI binary on all supported platforms
+**Depends on**: Phase 6, Phase 7
+**Requirements**: NPM-04
+**Gap Closure**: Closes npm binary forwarding gap from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. `release.yml` npm-publish job copies GoReleaser-built binaries into each `npm/platforms/*/bin/` directory
+  2. `release.yml` publishes all 4 platform sub-packages to npm before the main package
+  3. `npx @{owner}/ui-audit run --help` resolves the platform binary and prints help output
+Plans:
+- [ ] (to be planned)
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -117,4 +143,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Go CLI Foundation | 2/2 | Complete   | 2026-03-26 |
 | 4. Go CLI API Integration | 2/2 | Complete   | 2026-03-26 |
 | 5. Platform Rule Files | 2/2 | Complete   | 2026-03-26 |
-| 6. Distribution | 1/3 | In Progress|  |
+| 6. Distribution | 3/3 | Complete   | 2026-03-26 |
+| 7. Identity Consolidation | 0/0 | Pending    |  |
+| 8. npm Platform Binary Publishing | 0/0 | Pending    |  |
