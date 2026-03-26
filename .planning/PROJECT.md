@@ -22,7 +22,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 ### Active
 
 - ✓ Claude Code marketplace plugin packaging (`.claude-plugin/plugin.json`, `marketplace.json`) — Validated in Phase 01: plugin-packaging
-- [ ] Platform rule files for Cursor (`.cursor/rules/`), Windsurf (`.windsurf/rules/`), Codex (`AGENTS.md`), Continue.dev (`.continue/`)
+- ✓ Platform rule files for Cursor (`.cursor/rules/`), Windsurf (`.windsurf/rules/`), Codex (`AGENTS.md`), Continue.dev (`.continue/`) — Validated in Phase 05: platform-rule-files
 - [ ] npm package with install/update/uninstall commands and standalone `ui-audit` CLI
 - ✓ Go CLI binary that calls Claude API directly for standalone usage outside AI coding tools — Validated in Phase 03: go-cli-foundation (Cobra command tree, buildable binary)
 - ✓ First-run interactive setup in Go CLI (API key prompt, saved to `~/.ui-audit/config`) — Validated in Phase 03: go-cli-foundation (config package with ResolveAPIKey, Save, MaskKey)
@@ -62,7 +62,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 | Own GitHub marketplace | Full control over publishing, no PR approval wait | Validated — Phase 01 created marketplace.json with GitHub source pinning |
 | Prompt-on-first-run auth | Better UX than requiring env var setup, with env var override for CI | Validated — Phase 03 implemented ResolveAPIKey (env > file > TTY prompt) |
 | Identical report format across platforms | One report schema, tooling works everywhere | Validated — Phase 02 locked schema as Go constants + golden fixtures |
-| Multi-platform rule files | Maximize reach — Cursor/Windsurf/Codex/Continue have large user bases | — Pending |
+| Multi-platform rule files | Maximize reach — Cursor/Windsurf/Codex/Continue have large user bases | Validated — Phase 05 created all four platform rule files |
 
 ## Evolution
 
@@ -82,4 +82,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 04 completion*
+*Last updated: 2026-03-26 after Phase 05 completion*
