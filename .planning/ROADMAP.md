@@ -102,7 +102,7 @@ Plans:
 **Plans:** 1/3 plans executed
 Plans:
 - [x] 06-01-PLAN.md — GoReleaser config, GitHub Actions release workflow, and version variable wiring (DIST-01, DIST-02, DIST-03)
-- [ ] 06-02-PLAN.md — npm package structure with JS shim, install/update/uninstall logic, platform sub-packages (NPM-01, NPM-02, NPM-03, NPM-04)
+- [x] 06-02-PLAN.md — npm package structure with JS shim, install/update/uninstall logic, platform sub-packages (NPM-01, NPM-02, NPM-03, NPM-04)
 - [ ] 06-03-PLAN.md — Smoke test GoReleaser snapshot build, verify npm install/uninstall flow, human sign-off
 
 ## Progress

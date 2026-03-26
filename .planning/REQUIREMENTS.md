@@ -43,10 +43,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### npm Package
 
-- [ ] **NPM-01**: npm package with `npx ui-audit install` explicit subcommand (not postinstall)
-- [ ] **NPM-02**: `npx ui-audit update` checks for and applies updates
-- [ ] **NPM-03**: `npx ui-audit uninstall` removes installed skill/rule files
-- [ ] **NPM-04**: npm `bin` entry wraps Go binary for standalone CLI usage via npx
+- [x] **NPM-01**: npm package with `npx ui-audit install` explicit subcommand (not postinstall)
+- [x] **NPM-02**: `npx ui-audit update` checks for and applies updates
+- [x] **NPM-03**: `npx ui-audit uninstall` removes installed skill/rule files
+- [x] **NPM-04**: npm `bin` entry wraps Go binary for standalone CLI usage via npx
 
 ## v2 Requirements
 
@@ -107,10 +107,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DIST-01 | Phase 6 | Complete |
 | DIST-02 | Phase 6 | Complete |
 | DIST-03 | Phase 6 | Complete |
-| NPM-01 | Phase 6 | Pending |
-| NPM-02 | Phase 6 | Pending |
-| NPM-03 | Phase 6 | Pending |
-| NPM-04 | Phase 6 | Pending |
+| NPM-01 | Phase 6 | Complete |
+| NPM-02 | Phase 6 | Complete |
+| NPM-03 | Phase 6 | Complete |
+| NPM-04 | Phase 6 | Complete |
 
 ---
 *Defined: 2026-03-26 from research + user scoping*

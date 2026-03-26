@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-distribution-06-01-PLAN.md
-last_updated: "2026-03-26T20:27:26.815Z"
+stopped_at: Completed 06-distribution-06-02-PLAN.md
+last_updated: "2026-03-26T20:28:59.349Z"
 last_activity: 2026-03-26
 progress:
   total_phases: 6
   completed_phases: 5
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Position
 
 Phase: 06 (distribution) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-03-26
 
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 05 P01 | 143s | 2 tasks | 2 files |
 | Phase 05 P02 | 147s | 2 tasks | 2 files |
 | Phase 06-distribution P01 | 71s | 2 tasks | 4 files |
+| Phase 06-distribution P02 | 151s | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,9 @@ Recent decisions affecting current work:
 - [Phase 05]: Windsurf file condensed to 4,934 chars via aggressive summarization (no scripts, no diagram, column-names-only templates)
 - [Phase 05]: AGENTS.md dual-context preamble addresses both frontend project users and ui-audit-skill repo contributors
 - [Phase 06-distribution]: Version vars in main package for simple ldflags target; SetVersion() bridge to Cobra; homebrew_casks over deprecated brews; linux/arm64 ignore with DIST-01 comment
+- [Phase 06-distribution]: Scoped as @kenstott/ui-audit because unscoped ui-audit is taken on npm
+- [Phase 06-distribution]: Assets populated at CI publish time to avoid git duplication and ensure published assets match tagged version
+- [Phase 06-distribution]: npm-publish depends on goreleaser job to prevent publishing a version whose binaries failed to build
 
 ### Pending Todos
 
@@ -98,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T20:27:26.812Z
-Stopped at: Completed 06-distribution-06-01-PLAN.md
+Last session: 2026-03-26T20:28:59.346Z
+Stopped at: Completed 06-distribution-06-02-PLAN.md
 Resume file: None
