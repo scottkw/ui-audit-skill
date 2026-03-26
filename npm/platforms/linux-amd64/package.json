@@ -1,0 +1,9 @@
+{
+  "name": "@kenstott/ui-audit-linux-amd64",
+  "version": "1.0.0",
+  "description": "ui-audit binary for Linux x64",
+  "os": ["linux"],
+  "cpu": ["x64"],
+  "files": ["bin/ui-audit"],
+  "license": "MIT"
+}

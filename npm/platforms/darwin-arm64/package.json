@@ -1,0 +1,9 @@
+{
+  "name": "@kenstott/ui-audit-darwin-arm64",
+  "version": "1.0.0",
+  "description": "ui-audit binary for macOS ARM64",
+  "os": ["darwin"],
+  "cpu": ["arm64"],
+  "files": ["bin/ui-audit"],
+  "license": "MIT"
+}
