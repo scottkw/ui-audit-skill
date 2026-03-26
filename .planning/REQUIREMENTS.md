@@ -1,0 +1,116 @@
+# Requirements: ui-audit
+
+**Defined:** 2026-03-26
+**Core Value:** The three-phase audit cycle must work reliably end-to-end and produce useful, structured reports regardless of platform or invocation method.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Plugin Packaging
+
+- [ ] **PLUG-01**: Plugin has valid `plugin.json` manifest with name, version, description, author, keywords
+- [ ] **PLUG-02**: Plugin has `marketplace.json` at `.claude-plugin/marketplace.json` for distribution
+- [ ] **PLUG-03**: Plugin uses semantic versioning in `plugin.json` (version bump triggers update for existing users)
+- [ ] **PLUG-04**: Marketplace entry uses source pinning with ref + sha for reproducible installs
+
+### Platform Rule Files
+
+- [ ] **PLAT-01**: Cursor rule file at `.cursor/rules/ui-audit.mdc` with YAML frontmatter (description, globs for frontend files)
+- [ ] **PLAT-02**: Windsurf rule file at `.windsurf/rules/ui-audit.md` in plain markdown (bullets/numbered lists)
+- [ ] **PLAT-03**: Codex rule file as `AGENTS.md` at project root in plain markdown (under 32 KiB)
+- [ ] **PLAT-04**: Continue.dev rule file at `.continue/rules/ui-audit.md` with frontmatter (name, globs, description)
+
+### Report Schema
+
+- [ ] **RPT-01**: Report format spec defines exact headings, table columns, field names, and section order for all four report files
+- [ ] **RPT-02**: Go CLI produces `.ui-audit/` reports identical in structure to SKILL.md output
+- [ ] **RPT-03**: Integration tests validate report schema parity between skill template and CLI output
+
+### Go CLI — Core
+
+- [ ] **CLI-01**: Go CLI binary with Cobra command tree (run, diagnose, redesign, verify, config subcommands)
+- [ ] **CLI-02**: First-run interactive prompt saves API key to `~/.ui-audit/config`
+- [ ] **CLI-03**: `ANTHROPIC_API_KEY` env var overrides config file when set
+- [ ] **CLI-04**: Framework auto-detection (React, Vue, Wails, Tauri, Electron, Flutter, SwiftUI, plain HTML)
+- [ ] **CLI-05**: Streaming API calls to Claude via `anthropic-sdk-go` with correct mid-stream error handling
+
+### Go CLI — Distribution
+
+- [ ] **DIST-01**: Cross-platform binaries via GoReleaser (macOS arm64/amd64, Windows amd64, Linux amd64)
+- [ ] **DIST-02**: GitHub Releases with checksums and release notes
+- [ ] **DIST-03**: Homebrew tap for macOS installation (`brew install ui-audit`)
+
+### npm Package
+
+- [ ] **NPM-01**: npm package with `npx ui-audit install` explicit subcommand (not postinstall)
+- [ ] **NPM-02**: `npx ui-audit update` checks for and applies updates
+- [ ] **NPM-03**: `npx ui-audit uninstall` removes installed skill/rule files
+- [ ] **NPM-04**: npm `bin` entry wraps Go binary for standalone CLI usage via npx
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Plugin Enhancements
+
+- **PLUG-05**: `userConfig` in plugin.json for guided API key setup at plugin enable time
+- **PLUG-06**: `SessionStart` hook for runtime dependency bootstrapping
+
+### Platform Enhancements
+
+- **PLAT-05**: Per-framework glob scoping (separate rules for React vs Vue vs Tauri)
+- **PLAT-06**: Staged install with `INSTALL-<HOST>.md` for unstable platforms
+
+### CLI Enhancements
+
+- **CLI-06**: `--list-skills` and `--list-hosts` discovery commands
+- **DIST-04**: Scoop manifest for Windows package manager
+- **DIST-05**: macOS binary notarization
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| CI/CD pipeline integration | Defer until CLI is stable and user patterns emerge |
+| Web dashboard or GUI for reports | Reports are markdown, viewable anywhere |
+| Custom audit rule authoring | Rule set comes from ui-ux-pro-max, not this tool |
+| Hosting or SaaS version | This is a local tool |
+| Pre-commit hooks for audit gating | Usage patterns unknown, premature |
+| `postinstall` npm scripts | Security anti-pattern; blocked by Bun/pnpm by default |
+| Global `.cursorrules` file | Deprecated in Cursor 2025 |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| PLUG-01 | — | Pending |
+| PLUG-02 | — | Pending |
+| PLUG-03 | — | Pending |
+| PLUG-04 | — | Pending |
+| PLAT-01 | — | Pending |
+| PLAT-02 | — | Pending |
+| PLAT-03 | — | Pending |
+| PLAT-04 | — | Pending |
+| RPT-01 | — | Pending |
+| RPT-02 | — | Pending |
+| RPT-03 | — | Pending |
+| CLI-01 | — | Pending |
+| CLI-02 | — | Pending |
+| CLI-03 | — | Pending |
+| CLI-04 | — | Pending |
+| CLI-05 | — | Pending |
+| DIST-01 | — | Pending |
+| DIST-02 | — | Pending |
+| DIST-03 | — | Pending |
+| NPM-01 | — | Pending |
+| NPM-02 | — | Pending |
+| NPM-03 | — | Pending |
+| NPM-04 | — | Pending |
+
+---
+*Defined: 2026-03-26 from research + user scoping*
