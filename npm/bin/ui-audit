@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+"use strict";
+const { execFileSync } = require("child_process");
+const path = require("path");
+const os = require("os");
+
+const PLATFORMS = {
+  "darwin-arm64": "@kenstott/ui-audit-darwin-arm64",
+  "darwin-x64":   "@kenstott/ui-audit-darwin-amd64",
+  "linux-x64":    "@kenstott/ui-audit-linux-amd64",
+  "win32-x64":    "@kenstott/ui-audit-windows-amd64",
+};
+
+function getBinaryPath() {
+  const key = `${os.platform()}-${os.arch()}`;
+  const pkg = PLATFORMS[key];
+  if (!pkg) {
+    console.error(`Unsupported platform: ${key}`);
+    console.error(`Supported: ${Object.keys(PLATFORMS).join(", ")}`);
+    process.exit(1);
+  }
+  const ext = os.platform() === "win32" ? ".exe" : "";
+  try {
+    return require.resolve(`${pkg}/bin/ui-audit${ext}`);
+  } catch (_) {
+    // Fallback: binary bundled directly in this package
+    const local = path.join(__dirname, `ui-audit${ext}`);
+    const fs = require("fs");
+    if (fs.existsSync(local)) return local;
+    console.error(`Could not find ui-audit binary for ${key}`);
+    console.error(`Install the platform package: npm install ${pkg}`);
+    process.exit(1);
+  }
+}
+
+const args = process.argv.slice(2);
+const subcommand = args[0];
+
+// Skill file subcommands handled in JS — do not forward to Go binary
+if (["install", "update", "uninstall"].includes(subcommand)) {
+  require("../install.js")[subcommand]();
+} else {
+  // Forward all other args to the Go binary (run, diagnose, redesign, verify, config, --version, --help)
+  try {
+    execFileSync(getBinaryPath(), args, { stdio: "inherit" });
+  } catch (e) {
+    process.exit(e.status != null ? e.status : 1);
+  }
+}
