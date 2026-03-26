@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Plugin Packaging** - Wrap existing SKILL.md as a valid Claude Code marketplace plugin (completed 2026-03-26)
 - [x] **Phase 2: Report Schema** - Define and lock the canonical report structure as a shared contract (completed 2026-03-26)
 - [x] **Phase 3: Go CLI Foundation** - Build config, framework detection, and report writing without API calls (completed 2026-03-26)
-- [ ] **Phase 4: Go CLI API Integration** - Wire streaming Anthropic API calls and three-phase audit orchestration
+- [x] **Phase 4: Go CLI API Integration** - Wire streaming Anthropic API calls and three-phase audit orchestration (completed 2026-03-26)
 - [ ] **Phase 5: Platform Rule Files** - Translate stable workflow into Cursor, Windsurf, Codex, and Continue.dev formats
 - [ ] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper
 
@@ -70,10 +70,10 @@ Plans:
   2. The CLI exits non-zero when a mid-stream SSE error produces an incomplete report
   3. Generated report files match the schema fixture structure from Phase 2 (integration test passes)
   4. Running `ui-audit diagnose`, `ui-audit redesign`, and `ui-audit verify` separately each produce their respective report file
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
-- [ ] 04-01-PLAN.md — Claude API client, streaming loop, and prompt builders (internal/claude package)
-- [ ] 04-02-PLAN.md — Wire commands to claude package, report writing, integration tests
+- [x] 04-01-PLAN.md — Claude API client, streaming loop, and prompt builders (internal/claude package)
+- [x] 04-02-PLAN.md — Wire commands to claude package, report writing, integration tests
 
 ### Phase 5: Platform Rule Files
 **Goal**: Developers using Cursor, Windsurf, Codex, or Continue.dev can invoke the ui-audit workflow through their native AI assistant
@@ -108,6 +108,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Plugin Packaging | 1/1 | Complete   | 2026-03-26 |
 | 2. Report Schema | 1/1 | Complete   | 2026-03-26 |
 | 3. Go CLI Foundation | 2/2 | Complete   | 2026-03-26 |
-| 4. Go CLI API Integration | 0/2 | Planning complete | - |
+| 4. Go CLI API Integration | 2/2 | Complete   | 2026-03-26 |
 | 5. Platform Rule Files | 0/? | Not started | - |
 | 6. Distribution | 0/? | Not started | - |

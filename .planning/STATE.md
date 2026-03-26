@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-go-cli-foundation-03-02-PLAN.md
-last_updated: "2026-03-26T18:21:32.083Z"
-last_activity: 2026-03-26 -- Phase 04 execution started
+stopped_at: Completed 04-go-cli-api-integration-04-02-PLAN.md
+last_updated: "2026-03-26T18:30:55.530Z"
+last_activity: 2026-03-26
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 6
   percent: 0
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Position
 
 Phase: 04 (go-cli-api-integration) — EXECUTING
-Plan: 1 of 2
-Status: Executing Phase 04
-Last activity: 2026-03-26 -- Phase 04 execution started
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-03-26
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -56,6 +56,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02-report-schema P01 | 128s | 2 tasks | 7 files |
 | Phase 03-go-cli-foundation P01 | 146s | 2 tasks | 14 files |
 | Phase 03-go-cli-foundation P02 | 116s | 2 tasks | 9 files |
+| Phase 04-go-cli-api-integration P02 | 165s | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 03-go-cli-foundation]: config.Save uses os.UserHomeDir() for cross-platform home directory resolution (not os.Getenv(HOME))
 - [Phase 03-go-cli-foundation]: Detect order: Tauri > Wails > Flutter > SwiftUI > package.json (Electron > React > Vue) > PlainHTML > Unknown — specificity-first
 - [Phase 03-go-cli-foundation]: isConfigCommand walks parent chain to detect config subtree — handles get, set, and future subcommands without listing names explicitly
+- [Phase 04-go-cli-api-integration]: anthropic.TextBlockParam struct literal for System field (NewTextBlock returns ContentBlockParamUnion, incompatible type)
+- [Phase 04-go-cli-api-integration]: ANTHROPIC_BASE_URL env var in all commands enables httptest.Server injection for tests and future proxy support
 
 ### Pending Todos
 
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T17:40:49.058Z
-Stopped at: Completed 03-go-cli-foundation-03-02-PLAN.md
+Last session: 2026-03-26T18:30:55.527Z
+Stopped at: Completed 04-go-cli-api-integration-04-02-PLAN.md
 Resume file: None
