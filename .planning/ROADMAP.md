@@ -116,8 +116,9 @@ Plans:
   1. A single GitHub owner appears in plugin.json, marketplace.json, go.mod, .goreleaser.yaml, npm package.json files, and release.yml
   2. marketplace.json SHA pin resolves to a real commit in the canonical repo
   3. `claude plugin validate .` still passes after changes
+**Plans:** 1 plan
 Plans:
-- [ ] (to be planned)
+- [ ] 07-01-PLAN.md — Replace kencrema with scottkw in plugin.json and marketplace.json, update SHA pin, add identity regression test (PLUG-02, PLUG-04)
 
 ### Phase 8: npm Platform Binary Publishing
 **Goal**: `npx @{owner}/ui-audit run` successfully forwards to the Go CLI binary on all supported platforms
@@ -134,7 +135,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -144,5 +145,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 4. Go CLI API Integration | 2/2 | Complete   | 2026-03-26 |
 | 5. Platform Rule Files | 2/2 | Complete   | 2026-03-26 |
 | 6. Distribution | 3/3 | Complete   | 2026-03-26 |
-| 7. Identity Consolidation | 0/0 | Pending    |  |
+| 7. Identity Consolidation | 0/1 | In Progress |  |
 | 8. npm Platform Binary Publishing | 0/0 | Pending    |  |
