@@ -1,9 +1,9 @@
 ---
 phase: 5
 slug: platform-rule-files
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -38,10 +38,10 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 05-01-01 | 01 | 1 | PLAT-01 | smoke | `test -f .cursor/rules/ui-audit.mdc && head -6 .cursor/rules/ui-audit.mdc` | ❌ W0 | ⬜ pending |
-| 05-01-02 | 01 | 1 | PLAT-02 | smoke | `test -f .windsurf/rules/ui-audit.md && wc -m .windsurf/rules/ui-audit.md` | ❌ W0 | ⬜ pending |
-| 05-01-03 | 01 | 1 | PLAT-03 | smoke | `test -f AGENTS.md && wc -c AGENTS.md` | ❌ W0 | ⬜ pending |
-| 05-01-04 | 01 | 1 | PLAT-04 | smoke | `test -f .continue/rules/ui-audit.md && grep -q "^name:" .continue/rules/ui-audit.md` | ❌ W0 | ⬜ pending |
+| 05-01-01 | 01 | 1 | PLAT-01 | smoke | `test -f .cursor/rules/ui-audit.mdc && head -6 .cursor/rules/ui-audit.mdc` | ✅ | ✅ green |
+| 05-01-02 | 01 | 1 | PLAT-02 | smoke | `test -f .windsurf/rules/ui-audit.md && wc -m .windsurf/rules/ui-audit.md` | ✅ | ✅ green |
+| 05-01-03 | 01 | 1 | PLAT-03 | smoke | `test -f AGENTS.md && wc -c AGENTS.md` | ✅ | ✅ green |
+| 05-01-04 | 01 | 1 | PLAT-04 | smoke | `test -f .continue/rules/ui-audit.md && grep -q "^name:" .continue/rules/ui-audit.md` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -49,10 +49,10 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `.cursor/rules/ui-audit.mdc` — covers PLAT-01
-- [ ] `.windsurf/rules/ui-audit.md` — covers PLAT-02
-- [ ] `AGENTS.md` — covers PLAT-03
-- [ ] `.continue/rules/ui-audit.md` — covers PLAT-04
+- [x] `.cursor/rules/ui-audit.mdc` — covers PLAT-01
+- [x] `.windsurf/rules/ui-audit.md` — covers PLAT-02
+- [x] `AGENTS.md` — covers PLAT-03
+- [x] `.continue/rules/ui-audit.md` — covers PLAT-04
 
 *(All four files are the deliverables themselves — no pre-existing test infrastructure exists for them)*
 
@@ -71,11 +71,21 @@ created: 2026-03-26
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 1s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 1s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** ✅ approved
+
+## Validation Audit 2026-03-26
+
+| Metric | Count |
+|--------|-------|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |
+
+All 4 requirements (PLAT-01 through PLAT-04) have automated smoke tests that pass green. No gaps to fill.
