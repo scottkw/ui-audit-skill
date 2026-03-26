@@ -16,16 +16,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Platform Rule Files
 
-- [ ] **PLAT-01**: Cursor rule file at `.cursor/rules/ui-audit.mdc` with YAML frontmatter (description, globs for frontend files)
-- [ ] **PLAT-02**: Windsurf rule file at `.windsurf/rules/ui-audit.md` in plain markdown (bullets/numbered lists)
-- [ ] **PLAT-03**: Codex rule file as `AGENTS.md` at project root in plain markdown (under 32 KiB)
-- [ ] **PLAT-04**: Continue.dev rule file at `.continue/rules/ui-audit.md` with frontmatter (name, globs, description)
+- [x] **PLAT-01**: Cursor rule file at `.cursor/rules/ui-audit.mdc` with YAML frontmatter (description, globs for frontend files)
+- [x] **PLAT-02**: Windsurf rule file at `.windsurf/rules/ui-audit.md` in plain markdown (bullets/numbered lists)
+- [x] **PLAT-03**: Codex rule file as `AGENTS.md` at project root in plain markdown (under 32 KiB)
+- [x] **PLAT-04**: Continue.dev rule file at `.continue/rules/ui-audit.md` with frontmatter (name, globs, description)
 
 ### Report Schema
 
 - [x] **RPT-01**: Report format spec defines exact headings, table columns, field names, and section order for all four report files
-- [ ] **RPT-02**: Go CLI produces `.ui-audit/` reports identical in structure to SKILL.md output
-- [ ] **RPT-03**: Integration tests validate report schema parity between skill template and CLI output
+- [x] **RPT-02**: Go CLI produces `.ui-audit/` reports identical in structure to SKILL.md output
+- [x] **RPT-03**: Integration tests validate report schema parity between skill template and CLI output
 
 ### Go CLI — Core
 
@@ -33,7 +33,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **CLI-02**: First-run interactive prompt saves API key to `~/.ui-audit/config`
 - [x] **CLI-03**: `ANTHROPIC_API_KEY` env var overrides config file when set
 - [x] **CLI-04**: Framework auto-detection (React, Vue, Wails, Tauri, Electron, Flutter, SwiftUI, plain HTML)
-- [ ] **CLI-05**: Streaming API calls to Claude via `anthropic-sdk-go` with correct mid-stream error handling
+- [x] **CLI-05**: Streaming API calls to Claude via `anthropic-sdk-go` with correct mid-stream error handling
 
 ### Go CLI — Distribution
 
@@ -97,13 +97,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLI-02 | Phase 3 | Complete |
 | CLI-03 | Phase 3 | Complete |
 | CLI-04 | Phase 3 | Complete |
-| CLI-05 | Phase 4 | Pending |
-| RPT-02 | Phase 4 | Pending |
-| RPT-03 | Phase 4 | Pending |
-| PLAT-01 | Phase 5 | Pending |
-| PLAT-02 | Phase 5 | Pending |
-| PLAT-03 | Phase 5 | Pending |
-| PLAT-04 | Phase 5 | Pending |
+| CLI-05 | Phase 4 | Complete |
+| RPT-02 | Phase 4 | Complete |
+| RPT-03 | Phase 4 | Complete |
+| PLAT-01 | Phase 5 | Complete |
+| PLAT-02 | Phase 5 | Complete |
+| PLAT-03 | Phase 5 | Complete |
+| PLAT-04 | Phase 5 | Complete |
 | DIST-01 | Phase 6 | Pending |
 | DIST-02 | Phase 6 | Pending |
 | DIST-03 | Phase 6 | Pending |
