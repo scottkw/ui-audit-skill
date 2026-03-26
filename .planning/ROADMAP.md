@@ -1,0 +1,104 @@
+# Roadmap: ui-audit
+
+## Overview
+
+Six phases build from the inside out: wrap the existing skill as a marketplace plugin, lock the report schema as a shared contract, build the Go CLI foundation and then wire it to the Anthropic API, translate the stable workflow into four platform rule file formats, and finally package cross-platform binaries with an npm distribution layer. Each phase delivers a coherent, independently verifiable capability before the next one depends on it.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Plugin Packaging** - Wrap existing SKILL.md as a valid Claude Code marketplace plugin
+- [ ] **Phase 2: Report Schema** - Define and lock the canonical report structure as a shared contract
+- [ ] **Phase 3: Go CLI Foundation** - Build config, framework detection, and report writing without API calls
+- [ ] **Phase 4: Go CLI API Integration** - Wire streaming Anthropic API calls and three-phase audit orchestration
+- [ ] **Phase 5: Platform Rule Files** - Translate stable workflow into Cursor, Windsurf, Codex, and Continue.dev formats
+- [ ] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper
+
+## Phase Details
+
+### Phase 1: Plugin Packaging
+**Goal**: Users can install ui-audit via the Claude Code plugin marketplace
+**Depends on**: Nothing (first phase)
+**Requirements**: PLUG-01, PLUG-02, PLUG-03, PLUG-04
+**Success Criteria** (what must be TRUE):
+  1. `claude plugin validate` passes without errors or warnings
+  2. `/plugin marketplace add` installs the skill and it appears in the plugin list
+  3. Plugin version bump in `plugin.json` causes installed users to receive an update prompt
+  4. Marketplace entry source-pins the plugin with ref and sha for reproducible team installs
+**Plans**: TBD
+
+### Phase 2: Report Schema
+**Goal**: A single canonical report structure exists on disk that all delivery mechanisms must conform to
+**Depends on**: Phase 1
+**Requirements**: RPT-01
+**Success Criteria** (what must be TRUE):
+  1. `internal/report/schema.go` exists with all heading constants, table column names, and section order as Go constants
+  2. Fixture report files exist in `testdata/` capturing the expected output shape for all four report types
+  3. Running the skill manually produces a `.ui-audit/` directory whose headings match the fixture files
+**Plans**: TBD
+
+### Phase 3: Go CLI Foundation
+**Goal**: Users can run `ui-audit config` and have framework detection and report file writing work without network calls
+**Depends on**: Phase 2
+**Requirements**: CLI-01, CLI-02, CLI-03, CLI-04
+**Success Criteria** (what must be TRUE):
+  1. `ui-audit --help` shows the full command tree (run, diagnose, redesign, verify, config subcommands)
+  2. First run of any audit command prompts for API key and saves it to `~/.ui-audit/config` with 0600 permissions
+  3. Setting `ANTHROPIC_API_KEY` env var bypasses the config file prompt entirely
+  4. `ui-audit config get` shows the stored key (masked) and framework detection output for the current directory
+  5. Framework detection correctly identifies React, Vue, Electron, Tauri, Flutter, SwiftUI, and plain HTML projects
+**Plans**: TBD
+
+### Phase 4: Go CLI API Integration
+**Goal**: Users can run a full three-phase audit from the CLI and get correctly structured `.ui-audit/` reports
+**Depends on**: Phase 3
+**Requirements**: CLI-05, RPT-02, RPT-03
+**Success Criteria** (what must be TRUE):
+  1. `ui-audit run` streams output to the terminal and writes all four report files to `.ui-audit/`
+  2. The CLI exits non-zero when a mid-stream SSE error produces an incomplete report
+  3. Generated report files match the schema fixture structure from Phase 2 (integration test passes)
+  4. Running `ui-audit diagnose`, `ui-audit redesign`, and `ui-audit verify` separately each produce their respective report file
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 5: Platform Rule Files
+**Goal**: Developers using Cursor, Windsurf, Codex, or Continue.dev can invoke the ui-audit workflow through their native AI assistant
+**Depends on**: Phase 4
+**Requirements**: PLAT-01, PLAT-02, PLAT-03, PLAT-04
+**Success Criteria** (what must be TRUE):
+  1. Cursor auto-attaches `.cursor/rules/ui-audit.mdc` when editing frontend files matching configured globs
+  2. Windsurf picks up `.windsurf/rules/ui-audit.md` and presents the three-phase workflow to Cascade
+  3. `AGENTS.md` at project root is under 32 KiB and triggers the audit workflow in Codex
+  4. Continue.dev loads `.continue/rules/ui-audit.md` and activates for frontend file globs
+**Plans**: TBD
+
+### Phase 6: Distribution
+**Goal**: Users can install the Go CLI via Homebrew or npx and receive cross-platform binaries
+**Depends on**: Phase 5
+**Requirements**: DIST-01, DIST-02, DIST-03, NPM-01, NPM-02, NPM-03, NPM-04
+**Success Criteria** (what must be TRUE):
+  1. `brew install ui-audit` installs a working binary on macOS (arm64 and amd64)
+  2. `npx ui-audit install` copies the skill and rule files into the target project
+  3. `npx ui-audit update` detects and applies a newer version
+  4. `npx ui-audit uninstall` cleanly removes all installed skill and rule files
+  5. GitHub Release contains signed checksums and binaries for macOS arm64/amd64, Linux amd64, and Windows amd64
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Plugin Packaging | 0/? | Not started | - |
+| 2. Report Schema | 0/? | Not started | - |
+| 3. Go CLI Foundation | 0/? | Not started | - |
+| 4. Go CLI API Integration | 0/? | Not started | - |
+| 5. Platform Rule Files | 0/? | Not started | - |
+| 6. Distribution | 0/? | Not started | - |
