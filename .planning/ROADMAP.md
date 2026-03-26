@@ -30,7 +30,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. `/plugin marketplace add` installs the skill and it appears in the plugin list
   3. Plugin version bump in `plugin.json` causes installed users to receive an update prompt
   4. Marketplace entry source-pins the plugin with ref and sha for reproducible team installs
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 01-01-PLAN.md — Create plugin.json manifest and marketplace.json catalog, validate with Claude Code CLI
 
 ### Phase 2: Report Schema
 **Goal**: A single canonical report structure exists on disk that all delivery mechanisms must conform to
@@ -96,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Plugin Packaging | 0/? | Not started | - |
+| 1. Plugin Packaging | 0/1 | Planning complete | - |
 | 2. Report Schema | 0/? | Not started | - |
 | 3. Go CLI Foundation | 0/? | Not started | - |
 | 4. Go CLI API Integration | 0/? | Not started | - |
