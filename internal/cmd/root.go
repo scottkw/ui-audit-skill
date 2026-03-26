@@ -39,6 +39,12 @@ func Execute() error {
 	return rootCmd.Execute()
 }
 
+// SetVersion sets the version information for the root command.
+// Called from main.go with values injected by GoReleaser ldflags.
+func SetVersion(version, commit, date string) {
+	rootCmd.Version = version
+}
+
 func init() {
 	rootCmd.AddCommand(runCmd, diagnoseCmd, redesignCmd, verifyCmd, configCmd)
 }
