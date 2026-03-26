@@ -23,12 +23,12 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 
 - ✓ Claude Code marketplace plugin packaging (`.claude-plugin/plugin.json`, `marketplace.json`) — Validated in Phase 01: plugin-packaging
 - ✓ Platform rule files for Cursor (`.cursor/rules/`), Windsurf (`.windsurf/rules/`), Codex (`AGENTS.md`), Continue.dev (`.continue/`) — Validated in Phase 05: platform-rule-files
-- [ ] npm package with install/update/uninstall commands and standalone `ui-audit` CLI
+- ✓ npm package with install/update/uninstall commands and standalone `ui-audit` CLI — Validated in Phase 06: distribution
 - ✓ Go CLI binary that calls Claude API directly for standalone usage outside AI coding tools — Validated in Phase 03: go-cli-foundation (Cobra command tree, buildable binary)
 - ✓ First-run interactive setup in Go CLI (API key prompt, saved to `~/.ui-audit/config`) — Validated in Phase 03: go-cli-foundation (config package with ResolveAPIKey, Save, MaskKey)
 - ✓ Report schema formalized as Go constants + golden fixtures with parity tests — Validated in Phase 02: report-schema
 - ✓ Identical `.ui-audit/` report output from both skill and CLI invocations — Validated in Phase 04: go-cli-api-integration (schema-anchored prompts, parity tests)
-- [ ] Cross-platform binary distribution (macOS, Windows, Linux) for Go CLI
+- ✓ Cross-platform binary distribution (macOS, Windows, Linux) for Go CLI — Validated in Phase 06: distribution
 
 ### Out of Scope
 
@@ -82,4 +82,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 05 completion*
+*Last updated: 2026-03-26 after Phase 06 completion (final phase — all milestone requirements validated)*
