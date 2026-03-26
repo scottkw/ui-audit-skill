@@ -58,8 +58,8 @@ Plans:
   5. Framework detection correctly identifies React, Vue, Electron, Tauri, Flutter, SwiftUI, and plain HTML projects
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 03-01-PLAN.md — Config package (ResolveAPIKey, Save, MaskKey) and detect package (framework detection)
-- [ ] 03-02-PLAN.md — Cobra command tree, PersistentPreRunE gate, config get/set wiring
+- [x] 03-01-PLAN.md — Config package (ResolveAPIKey, Save, MaskKey) and detect package (framework detection)
+- [x] 03-02-PLAN.md — Cobra command tree, PersistentPreRunE gate, config get/set wiring
 
 ### Phase 4: Go CLI API Integration
 **Goal**: Users can run a full three-phase audit from the CLI and get correctly structured `.ui-audit/` reports
@@ -70,8 +70,10 @@ Plans:
   2. The CLI exits non-zero when a mid-stream SSE error produces an incomplete report
   3. Generated report files match the schema fixture structure from Phase 2 (integration test passes)
   4. Running `ui-audit diagnose`, `ui-audit redesign`, and `ui-audit verify` separately each produce their respective report file
-**Plans**: TBD
-**UI hint**: yes
+**Plans:** 2 plans
+Plans:
+- [ ] 04-01-PLAN.md — Claude API client, streaming loop, and prompt builders (internal/claude package)
+- [ ] 04-02-PLAN.md — Wire commands to claude package, report writing, integration tests
 
 ### Phase 5: Platform Rule Files
 **Goal**: Developers using Cursor, Windsurf, Codex, or Continue.dev can invoke the ui-audit workflow through their native AI assistant
@@ -106,6 +108,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Plugin Packaging | 1/1 | Complete   | 2026-03-26 |
 | 2. Report Schema | 1/1 | Complete   | 2026-03-26 |
 | 3. Go CLI Foundation | 2/2 | Complete   | 2026-03-26 |
-| 4. Go CLI API Integration | 0/? | Not started | - |
+| 4. Go CLI API Integration | 0/2 | Planning complete | - |
 | 5. Platform Rule Files | 0/? | Not started | - |
 | 6. Distribution | 0/? | Not started | - |
