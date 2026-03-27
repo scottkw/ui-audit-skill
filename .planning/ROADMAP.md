@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Platform Rule Files** - Translate stable workflow into Cursor, Windsurf, Codex, and Continue.dev formats (completed 2026-03-26)
 - [x] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper (completed 2026-03-26)
 - [x] **Phase 7: Identity Consolidation** - Unify GitHub owner references across plugin manifests, go.mod, npm packages, and GoReleaser config (gap closure) (completed 2026-03-27)
-- [ ] **Phase 8: npm Platform Binary Publishing** - Wire GoReleaser binaries into npm platform sub-packages and publish via CI (gap closure)
+- [x] **Phase 8: npm Platform Binary Publishing** - Wire GoReleaser binaries into npm platform sub-packages and publish via CI (gap closure) (completed 2026-03-27)
 
 ## Phase Details
 
@@ -129,9 +129,9 @@ Plans:
   1. `release.yml` npm-publish job copies GoReleaser-built binaries into each `npm/platforms/*/bin/` directory
   2. `release.yml` publishes all 4 platform sub-packages to npm before the main package
   3. `npx @{owner}/ui-audit run --help` resolves the platform binary and prints help output
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 08-01-PLAN.md — Wire release.yml to download GoReleaser binaries, sync versions, publish platform sub-packages before main (NPM-04)
+- [x] 08-01-PLAN.md — Wire release.yml to download GoReleaser binaries, sync versions, publish platform sub-packages before main (NPM-04)
 
 ## Progress
 
@@ -147,4 +147,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 5. Platform Rule Files | 2/2 | Complete   | 2026-03-26 |
 | 6. Distribution | 3/3 | Complete   | 2026-03-26 |
 | 7. Identity Consolidation | 1/1 | Complete   | 2026-03-27 |
-| 8. npm Platform Binary Publishing | 0/1 | Pending    |  |
+| 8. npm Platform Binary Publishing | 1/1 | Complete   | 2026-03-27 |

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: verifying
-stopped_at: Completed 07-identity-consolidation-07-01-PLAN.md
-last_updated: "2026-03-27T00:27:27.243Z"
+stopped_at: Completed 08-npm-platform-binary-publishing-08-01-PLAN.md
+last_updated: "2026-03-27T05:20:59.290Z"
 last_activity: 2026-03-27
 progress:
   total_phases: 8
-  completed_phases: 7
-  total_plans: 12
-  completed_plans: 12
+  completed_phases: 8
+  total_plans: 13
+  completed_plans: 13
   percent: 0
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** The three-phase audit cycle must work reliably end-to-end and produce useful, structured reports regardless of platform or invocation method.
-**Current focus:** Phase 07 — identity-consolidation
+**Current focus:** Phase 08 — npm-platform-binary-publishing
 
 ## Current Position
 
-Phase: 08
-Plan: Not started
+Phase: 08 (npm-platform-binary-publishing) — EXECUTING
+Plan: 1 of 1
 Status: Phase complete — ready for verification
 Last activity: 2026-03-27
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 06-distribution P01 | 71s | 2 tasks | 4 files |
 | Phase 06-distribution P02 | 151s | 3 tasks | 8 files |
 | Phase 07-identity-consolidation P01 | 300 | 2 tasks | 3 files |
+| Phase 08-npm-platform-binary-publishing P01 | 60s | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -93,6 +94,7 @@ Recent decisions affecting current work:
 - [Phase 06-distribution]: npm-publish depends on goreleaser job to prevent publishing a version whose binaries failed to build
 - [Phase 07-identity-consolidation]: SHA pin set to HEAD at execution time; must be updated paired with each release
 - [Phase 07-identity-consolidation]: TDD approach: RED (kencrema in files) -> GREEN (scottkw fixed) validates the test actually caught the real defect
+- [Phase 08-npm-platform-binary-publishing]: GH_TOKEN (not GITHUB_TOKEN) is the env var name read by gh CLI; no --strip-components on tar; unzip -j for Windows zip; separate publish step per platform; test -f assertions prevent silent empty publishes
 
 ### Pending Todos
 
@@ -105,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T00:25:17.827Z
-Stopped at: Completed 07-identity-consolidation-07-01-PLAN.md
+Last session: 2026-03-27T05:20:59.287Z
+Stopped at: Completed 08-npm-platform-binary-publishing-08-01-PLAN.md
 Resume file: None
