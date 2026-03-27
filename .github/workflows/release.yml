@@ -39,6 +39,73 @@ jobs:
           node-version: "20"
           registry-url: "https://registry.npmjs.org"
 
+      - name: Sync package versions
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          for dir in npm npm/platforms/darwin-arm64 npm/platforms/darwin-amd64 npm/platforms/linux-amd64 npm/platforms/windows-amd64; do
+            jq --arg v "$VERSION" '.version = $v' "$dir/package.json" > /tmp/pkg.json
+            mv /tmp/pkg.json "$dir/package.json"
+          done
+          jq --arg v "$VERSION" '.optionalDependencies = (.optionalDependencies | with_entries(.value = $v))' npm/package.json > /tmp/main.json
+          mv /tmp/main.json npm/package.json
+
+      - name: Download GoReleaser binaries
+        run: |
+          gh release download "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --pattern "ui-audit_Darwin_arm64.tar.gz" \
+            --pattern "ui-audit_Darwin_x86_64.tar.gz" \
+            --pattern "ui-audit_Linux_x86_64.tar.gz" \
+            --pattern "ui-audit_Windows_x86_64.zip" \
+            --dir /tmp/goreleaser-dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract binaries into platform packages
+        run: |
+          mkdir -p npm/platforms/darwin-arm64/bin
+          mkdir -p npm/platforms/darwin-amd64/bin
+          mkdir -p npm/platforms/linux-amd64/bin
+          mkdir -p npm/platforms/windows-amd64/bin
+
+          tar -xzf /tmp/goreleaser-dist/ui-audit_Darwin_arm64.tar.gz -C npm/platforms/darwin-arm64/bin ui-audit
+          tar -xzf /tmp/goreleaser-dist/ui-audit_Darwin_x86_64.tar.gz -C npm/platforms/darwin-amd64/bin ui-audit
+          tar -xzf /tmp/goreleaser-dist/ui-audit_Linux_x86_64.tar.gz -C npm/platforms/linux-amd64/bin ui-audit
+          unzip -j /tmp/goreleaser-dist/ui-audit_Windows_x86_64.zip ui-audit.exe -d npm/platforms/windows-amd64/bin/
+
+          chmod +x npm/platforms/darwin-arm64/bin/ui-audit
+          chmod +x npm/platforms/darwin-amd64/bin/ui-audit
+          chmod +x npm/platforms/linux-amd64/bin/ui-audit
+
+          test -f npm/platforms/darwin-arm64/bin/ui-audit || { echo "ERROR: darwin-arm64 binary missing"; exit 1; }
+          test -f npm/platforms/darwin-amd64/bin/ui-audit || { echo "ERROR: darwin-amd64 binary missing"; exit 1; }
+          test -f npm/platforms/linux-amd64/bin/ui-audit || { echo "ERROR: linux-amd64 binary missing"; exit 1; }
+          test -f npm/platforms/windows-amd64/bin/ui-audit.exe || { echo "ERROR: windows-amd64 binary missing"; exit 1; }
+
+      - name: Publish darwin-arm64
+        run: npm publish --access public
+        working-directory: npm/platforms/darwin-arm64
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish darwin-amd64
+        run: npm publish --access public
+        working-directory: npm/platforms/darwin-amd64
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish linux-amd64
+        run: npm publish --access public
+        working-directory: npm/platforms/linux-amd64
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish windows-amd64
+        run: npm publish --access public
+        working-directory: npm/platforms/windows-amd64
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       # Populate npm/assets/ from repo source tree before publishing.
       # install.js reads from assets/ relative to package root at user runtime.
       # These files are NOT committed to npm/assets/ — they are copied at publish time.
@@ -54,7 +121,7 @@ jobs:
           cp .continue/rules/ui-audit.md npm/assets/.continue/rules/ui-audit.md
           cp AGENTS.md npm/assets/AGENTS.md
 
-      - name: Publish to npm
+      - name: Publish main package
         run: npm publish --access public
         working-directory: npm
         env:
