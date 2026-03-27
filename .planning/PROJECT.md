@@ -83,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 after Phase 08 completion (npm platform binary publishing — CI pipeline wires GoReleaser binaries into npm platform sub-packages)*
+*Last updated: 2026-03-27 after Phase 09 completion (GoReleaser archive naming fix — project_name override ensures archives match release.yml download patterns)*
