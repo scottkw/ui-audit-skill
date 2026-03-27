@@ -9,12 +9,12 @@
   "plugins": [
     {
       "name": "ui-audit",
-      "description": "Three-phase UI/UX audit tool — diagnose, redesign, verify.",
+      "description": "Three-phase UI/UX audit tool \u2014 diagnose, redesign, verify.",
       "source": {
         "source": "github",
-        "repo": "kencrema/ui-audit-skill",
+        "repo": "scottkw/ui-audit-skill",
         "ref": "main",
-        "sha": "7390f2137d2d5e21b404fca573725f071ccd9d62"
+        "sha": "1eb608d2c7517946b82c98c752038e92abd1e33a"
       },
       "license": "MIT",
       "keywords": ["ui", "ux", "audit", "accessibility", "frontend", "design"]
