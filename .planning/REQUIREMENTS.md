@@ -10,9 +10,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Plugin Packaging
 
 - [x] **PLUG-01**: Plugin has valid `plugin.json` manifest with name, version, description, author, keywords
-- [ ] **PLUG-02**: Plugin has `marketplace.json` at `.claude-plugin/marketplace.json` for distribution
+- [x] **PLUG-02**: Plugin has `marketplace.json` at `.claude-plugin/marketplace.json` for distribution
 - [x] **PLUG-03**: Plugin uses semantic versioning in `plugin.json` (version bump triggers update for existing users)
-- [ ] **PLUG-04**: Marketplace entry uses source pinning with ref + sha for reproducible installs
+- [x] **PLUG-04**: Marketplace entry uses source pinning with ref + sha for reproducible installs
 
 ### Platform Rule Files
 
@@ -89,9 +89,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | PLUG-01 | Phase 1 | Complete |
-| PLUG-02 | Phase 7 | Pending |
+| PLUG-02 | Phase 7 | Complete |
 | PLUG-03 | Phase 1 | Complete |
-| PLUG-04 | Phase 7 | Pending |
+| PLUG-04 | Phase 7 | Complete |
 | RPT-01 | Phase 2 | Complete |
 | CLI-01 | Phase 3 | Complete |
 | CLI-02 | Phase 3 | Complete |
