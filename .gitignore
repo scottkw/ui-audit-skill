@@ -1,0 +1,12 @@
+# Build artifacts
+dist/
+/ui-audit
+
+# Audit reports (generated at runtime)
+.ui-audit/
+
+# OS files
+.DS_Store
+
+# Dev chat log
+ui-audit-skill-chat.txt
