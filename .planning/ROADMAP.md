@@ -129,8 +129,9 @@ Plans:
   1. `release.yml` npm-publish job copies GoReleaser-built binaries into each `npm/platforms/*/bin/` directory
   2. `release.yml` publishes all 4 platform sub-packages to npm before the main package
   3. `npx @{owner}/ui-audit run --help` resolves the platform binary and prints help output
+**Plans:** 1 plan
 Plans:
-- [ ] (to be planned)
+- [ ] 08-01-PLAN.md — Wire release.yml to download GoReleaser binaries, sync versions, publish platform sub-packages before main (NPM-04)
 
 ## Progress
 
@@ -146,4 +147,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 5. Platform Rule Files | 2/2 | Complete   | 2026-03-26 |
 | 6. Distribution | 3/3 | Complete   | 2026-03-26 |
 | 7. Identity Consolidation | 1/1 | Complete   | 2026-03-27 |
-| 8. npm Platform Binary Publishing | 0/0 | Pending    |  |
+| 8. npm Platform Binary Publishing | 0/1 | Pending    |  |
