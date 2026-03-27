@@ -145,7 +145,7 @@ Plans:
   3. `goreleaser build --snapshot --clean` produces archives with `ui-audit_` prefix (not `ui-audit-skill_`)
 **Plans:** 1 plan
 Plans:
-- [ ] 09-01-PLAN.md — Add project_name to .goreleaser.yaml and verify release.yml pattern alignment (NPM-04)
+- [x] 09-01-PLAN.md — Add project_name to .goreleaser.yaml and verify release.yml pattern alignment (NPM-04)
 
 ## Progress
 
