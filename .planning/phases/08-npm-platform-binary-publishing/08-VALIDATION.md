@@ -1,9 +1,9 @@
 ---
 phase: 8
 slug: npm-platform-binary-publishing
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-27
 ---
 
@@ -38,10 +38,10 @@ created: 2026-03-27
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 08-01-01 | 01 | 1 | NPM-04 | structural | `yamllint .github/workflows/release.yml` | ✅ | ⬜ pending |
-| 08-01-02 | 01 | 1 | NPM-04 | structural | `grep -c 'gh release download' .github/workflows/release.yml` | ✅ | ⬜ pending |
-| 08-01-03 | 01 | 1 | NPM-04 | structural | `grep -c 'npm publish --access public' .github/workflows/release.yml` returns 5+ | ✅ | ⬜ pending |
-| 08-01-04 | 01 | 1 | NPM-04 | smoke (CI) | Push test tag and verify CI passes | N/A (CI) | ⬜ pending |
+| 08-01-01 | 01 | 1 | NPM-04 | structural | `yamllint .github/workflows/release.yml` | ✅ | ✅ green |
+| 08-01-02 | 01 | 1 | NPM-04 | structural | `grep -c 'gh release download' .github/workflows/release.yml` | ✅ | ✅ green |
+| 08-01-03 | 01 | 1 | NPM-04 | structural | `grep -c 'npm publish --access public' .github/workflows/release.yml` returns 5+ | ✅ | ✅ green |
+| 08-01-04 | 01 | 1 | NPM-04 | smoke (CI) | Push test tag and verify CI passes | N/A (CI) | ⬜ manual-only |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -62,13 +62,23 @@ created: 2026-03-27
 
 ---
 
+## Validation Audit 2026-03-27
+
+| Metric | Count |
+|--------|-------|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |
+
+All 3 automatable tasks pass green. 1 task (CI smoke test) is manual-only by nature.
+
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 2s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 2s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved
