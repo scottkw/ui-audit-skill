@@ -116,3 +116,13 @@ func TestGoReleaserHomebrewCasksSection(t *testing.T) {
 	assertContains(t, content, "description:", ".goreleaser.yaml DIST-03: missing description")
 	assertContains(t, content, "homepage:", ".goreleaser.yaml DIST-03: missing homepage")
 }
+
+// TestGoReleaserProjectName verifies .goreleaser.yaml sets project_name to
+// "ui-audit" so archive filenames match release.yml download patterns. NPM-04.
+func TestGoReleaserProjectName(t *testing.T) {
+	root := repoRoot(t)
+	content := readFile(t, filepath.Join(root, ".goreleaser.yaml"))
+
+	assertContains(t, content, "project_name: ui-audit", ".goreleaser.yaml NPM-04: missing project_name override")
+	assertNotContains(t, content, "project_name: ui-audit-skill", ".goreleaser.yaml NPM-04: project_name must not use repo name")
+}
