@@ -20,6 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 6: Distribution** - Cross-platform binary builds, GitHub Releases, Homebrew tap, and npm wrapper (completed 2026-03-26)
 - [x] **Phase 7: Identity Consolidation** - Unify GitHub owner references across plugin manifests, go.mod, npm packages, and GoReleaser config (gap closure) (completed 2026-03-27)
 - [x] **Phase 8: npm Platform Binary Publishing** - Wire GoReleaser binaries into npm platform sub-packages and publish via CI (gap closure) (completed 2026-03-27)
+- [ ] **Phase 9: Fix GoReleaser Archive Naming** - Add project_name to .goreleaser.yaml so archive filenames match release.yml download patterns (gap closure)
 
 ## Phase Details
 
@@ -133,10 +134,22 @@ Plans:
 Plans:
 - [x] 08-01-PLAN.md — Wire release.yml to download GoReleaser binaries, sync versions, publish platform sub-packages before main (NPM-04)
 
+### Phase 9: Fix GoReleaser Archive Naming
+**Goal**: GoReleaser archive filenames match the patterns used by release.yml's npm-publish job, so the release pipeline produces working npm packages
+**Depends on**: Phase 6, Phase 8
+**Requirements**: NPM-04
+**Gap Closure**: Closes GoReleaser archive naming mismatch from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. `.goreleaser.yaml` contains `project_name: ui-audit` so archives are named `ui-audit_*.tar.gz`
+  2. `release.yml` download patterns match GoReleaser output filenames
+  3. `goreleaser build --snapshot --clean` produces archives with `ui-audit_` prefix (not `ui-audit-skill_`)
+Plans:
+- [ ] 09-01-PLAN.md — Add project_name to .goreleaser.yaml and verify release.yml pattern alignment (NPM-04)
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -148,3 +161,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 6. Distribution | 3/3 | Complete   | 2026-03-26 |
 | 7. Identity Consolidation | 1/1 | Complete   | 2026-03-27 |
 | 8. npm Platform Binary Publishing | 1/1 | Complete   | 2026-03-27 |
+| 9. Fix GoReleaser Archive Naming | 0/1 | Pending    | — |
