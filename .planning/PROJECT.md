@@ -29,6 +29,7 @@ The three-phase audit cycle — diagnose against evidence-based UX rules, redesi
 - ✓ Report schema formalized as Go constants + golden fixtures with parity tests — Validated in Phase 02: report-schema
 - ✓ Identical `.ui-audit/` report output from both skill and CLI invocations — Validated in Phase 04: go-cli-api-integration (schema-anchored prompts, parity tests)
 - ✓ Cross-platform binary distribution (macOS, Windows, Linux) for Go CLI — Validated in Phase 06: distribution
+- ✓ npm platform binary publishing — CI pipeline downloads GoReleaser binaries, populates platform sub-packages, publishes to npm registry — Validated in Phase 08: npm-platform-binary-publishing
 
 ### Out of Scope
 
@@ -82,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 07 completion (identity consolidation — all plugin/marketplace references now scottkw)*
+*Last updated: 2026-03-27 after Phase 08 completion (npm platform binary publishing — CI pipeline wires GoReleaser binaries into npm platform sub-packages)*
